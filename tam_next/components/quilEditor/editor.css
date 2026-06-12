@@ -1,0 +1,305 @@
+/* ========================= */
+/* Torus Quill Editor Theme  */
+/* ========================= */
+
+.quill-editor {
+  width: 100%;
+  /* border: 1px solid var(--torus-border-line); */
+  border-radius: 8px;
+  background: var(--torus-bg);
+  overflow: hidden;
+  color: var(--torus-text);
+  transition: border-color 0.2s ease;
+}
+
+.quill-editor .ql-toolbar .ql-formats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Default icon fill */
+
+.ql-snow .ql-fill,
+.ql-snow .ql-stroke.ql-fill {
+  fill: var(--torus-text-opacity-30);
+}
+
+.ql-snow .ql-stroke {
+  stroke: var(--torus-text);
+}
+
+/* Hover */
+
+.quill-editor .ql-toolbar button:hover .ql-fill {
+  fill: var(--torus-text);
+}
+
+/* Active */
+
+.quill-editor .ql-toolbar button.ql-active .ql-fill {
+  fill: var(--torus-accent-text-color);
+}
+
+
+/* ========================= */
+/* Toolbar */
+/* ========================= */
+
+.quill-editor .ql-toolbar.ql-snow {
+  border: none;
+  border-bottom: 1px solid var(--torus-border-line);
+  background: var(--torus-bg-card);
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Toolbar Buttons */
+
+.quill-editor .ql-toolbar button {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========================= */
+/* Toolbar Icons Size */
+/* ========================= */
+
+.quill-editor .ql-toolbar svg {
+  width: 1vw !important;
+  height: 1vw !important;
+}
+
+/* Ensure inner paths scale properly */
+.quill-editor .ql-toolbar svg .ql-stroke,
+.quill-editor .ql-toolbar svg .ql-fill {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Hover */
+
+.quill-editor .ql-toolbar .ql-formats button:hover {
+  background: var(--torus-bg);
+}
+
+.quill-editor .ql-toolbar .ql-formats button:hover svg {
+  stroke: var(--torus-text);
+}
+
+.ql-snow.ql-toolbar button:hover .ql-stroke {
+  color: var(--torus-accent-color);
+}
+
+
+/* Active button */
+
+.quill-editor .ql-toolbar .ql-formats button.ql-active {
+  background: var(--torus-accent-color);
+}
+
+.quill-editor .ql-toolbar .ql-formats button.ql-active svg {
+  stroke: var(--torus-accent-text-color);
+}
+
+.ql-snow.ql-toolbar button:focus {
+  outline: none;
+  color: var(--torus-accent-color);
+}
+
+.ql-snow.ql-toolbar button.ql-active .ql-stroke {
+  stroke :  var(--torus-accent-text-color);
+}
+
+.ql-snow.ql-toolbar button.ql-active .ql-stroke.ql-fill {
+  fill: var(--torus-accent-text-color);
+  color: var(--torus-accent-text-color);
+}
+
+/* Icons */
+
+.quill-editor .ql-toolbar svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--torus-text);
+}
+
+/* ========================= */
+/* Picker (font / size etc) */
+/* ========================= */
+
+.quill-editor .ql-picker {
+  color: var(--torus-text);
+  font-size: 13px;
+}
+
+.quill-editor .ql-picker-label {
+  border-radius: 6px;
+  padding: 4px 8px;
+   display: flex;
+  align-items: center;
+}
+
+.quill-editor .ql-picker-label:hover {
+  background: var(--torus-bg);
+}
+
+.quill-editor .ql-picker-options {
+  background: var(--torus-bg);
+  border: 1px solid var(--torus-border-line);
+  border-radius: 6px;
+}
+
+.quill-editor .ql-picker-item:hover {
+  background: var(--torus-bg-card);
+}
+
+/* Dropdown Arrow */
+
+.quill-editor .ql-picker-label::before {
+  color: var(--torus-text);
+}
+
+/* ========================= */
+/* Container */
+/* ========================= */
+
+.quill-editor .ql-container.ql-snow {
+  border: none;
+  font-size: 0.80vw;
+}
+
+/* ========================= */
+/* Editor Content */
+/* ========================= */
+
+.quill-editor .ql-editor {
+  min-height: 420px;
+  padding: 16px;
+  background: var(--torus-bg);
+  color: var(--torus-text);
+  line-height: 1.6;
+}
+
+/* Placeholder */
+
+.quill-editor .ql-editor.ql-blank::before {
+  color: var(--torus-text-opacity-30);
+  font-style: normal;
+}
+
+/* ========================= */
+/* Headings */
+/* ========================= */
+
+.quill-editor .ql-editor h1 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.quill-editor .ql-editor h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.quill-editor .ql-editor h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ========================= */
+/* Paragraph */
+/* ========================= */
+
+.quill-editor .ql-editor p {
+  margin-bottom: 8px;
+}
+
+/* ========================= */
+/* Lists */
+/* ========================= */
+
+.quill-editor .ql-editor ul,
+.quill-editor .ql-editor ol {
+  padding-left: 22px;
+}
+
+/* ========================= */
+/* Links */
+/* ========================= */
+
+.quill-editor .ql-editor a {
+  color: var(--torus-accent-color);
+  text-decoration: underline;
+}
+
+/* ========================= */
+/* Blockquote */
+/* ========================= */
+
+.quill-editor .ql-editor blockquote {
+  border-left: 4px solid var(--torus-accent-color);
+  padding-left: 12px;
+  color: var(--torus-text-opacity-50);
+  margin: 10px 0;
+}
+
+/* ========================= */
+/* Code Block */
+/* ========================= */
+
+.quill-editor .ql-editor pre {
+  background: var(--torus-bg-card);
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--torus-border-line);
+  font-family: monospace;
+}
+
+/* ========================= */
+/* Inline Code */
+/* ========================= */
+
+.quill-editor .ql-editor code {
+  background: var(--torus-bg-card);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ========================= */
+/* Images */
+/* ========================= */
+
+.quill-editor .ql-editor img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* ========================= */
+/* Tooltip (Link Popup) */
+/* ========================= */
+
+.quill-editor .ql-tooltip {
+  background: var(--torus-bg);
+  border: 1px solid var(--torus-border-line);
+  border-radius: 6px;
+}
+
+/* ========================= */
+/* Scrollbar */
+/* ========================= */
+
+.quill-editor .ql-editor::-webkit-scrollbar {
+  width: 6px;
+}
+
+.quill-editor .ql-editor::-webkit-scrollbar-thumb {
+  background: var(--torus-border-line);
+  border-radius: 4px;
+}

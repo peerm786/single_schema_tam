@@ -1,0 +1,335 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "tailwindcss";
+
+
+body {
+  font-family: "Inter", sans-serif;
+  user-select: none;
+}
+
+@layer base {
+  :root {
+    --torus-bg: #FFFFFF;
+    --torus-bg-card: #F4F5FA;
+    --torus-text: #000;
+    --torus-border: #00000026;
+    --torus-border-line: #E5E9EB;
+    --torus-clip-path-text: #000000;
+    --torus-text-opacity-15: #00000026;
+    --torus-text-opacity-30: #00000059;
+    --torus-text-opacity-50: #00000080;
+    --torus-opacity: 0.35;
+    --torus-profile-color: #ffffff;
+    --torus-accent-color: #407bff;
+    --torus-accent-text-color: #fff;
+
+    --torus-danger-color : #f14336;
+  
+
+    --torus-text-xs: 0.57vw;
+    --torus-text-sm: 0.68vw;
+    --torus-text-md: 0.73vw;
+    --torus-text-lg: 0.83vw;
+    --torus-text-xl: 0.94vw;
+
+    --torus-text-12: 0.625vw;
+    --torus-text-24: 1.25vw;
+
+    --torus-text-2xl: 1.15vw;
+    --torus-text-3xl: 1.56vw;
+
+  }
+}
+
+::-webkit-scrollbar {
+  visibility: hidden;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+* {
+  -ms-overflow-style: none;
+}
+
+@layer utilities {
+
+  .text-torus-xs {
+    font-size: var(--torus-text-xs);
+  }
+
+  .text-torus-sm {
+    font-size: var(--torus-text-sm);
+  }
+
+  .text-torus-md {
+    font-size: var(--torus-text-md);
+  }
+
+  .text-torus-lg {
+    font-size: var(--torus-text-lg);
+  }
+
+  .text-torus-xl {
+    font-size: var(--torus-text-xl);
+  }
+
+  .text-torus-2xl {
+    font-size: var(--torus-text-2xl);
+  }
+
+  .text-torus-3xl {
+    font-size: var(--torus-text-3xl);
+  }
+
+  .torus-scrollbar {
+    overflow-y: auto;
+    -ms-overflow-style: auto;
+    scrollbar-width: auto;
+  }
+
+  .torus-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    visibility: visible;
+  }
+
+  .torus-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .torus-scrollbar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 9999px;
+    transition: all 0.2s ease;
+  }
+
+  .torus-scrollbar::-webkit-scrollbar-button {
+    visibility: hidden;
+  }
+
+  .torus-scrollbar:hover::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  /* .torus-scrollbar:hover::-webkit-scrollbar-track {
+    background-color: rgb(var(--torus-text-color) / 0.2);
+  } */
+  .torus-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--torus-text-color) / 0.5);
+  }
+
+  .torus-scrollbar:hover::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--torus-text-color) / 0.7);
+  }
+
+  @keyframes popIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .animate-pop-in {
+    animation: popIn 0.18s ease-out forwards;
+  }
+
+
+   .popover-animation[data-entering] {
+    animation: popIn 0.18s ease-out;
+  }
+
+  /* Up arrow */
+  /* .torus-scrollbar:hover::-webkit-scrollbar-button:vertical:start:decrement {
+    visibility: visible;
+    height: 4px;
+    background-color: rgb(var(--torus-text-color) / 0.5);
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M7 14l5-5 5 5z'/></svg>")
+      no-repeat center;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M7 14l5-5 5 5z'/></svg>")
+      no-repeat center;
+  } */
+  /* Down arrow */
+  /* .torus-scrollbar:hover::-webkit-scrollbar-button:vertical:end:increment {
+    visibility: visible;
+    height: 4px;
+    background-color: rgb(var(--torus-text-color) / 0.5);
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M7 10l5 5 5-5z'/></svg>")
+      no-repeat center;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='white' d='M7 10l5 5 5-5z'/></svg>")
+      no-repeat center;
+  } */
+}
+
+
+@theme {
+  --color-torus-bg: var(--torus-bg);
+  --color-torus-bg-card: var(--torus-bg-card);
+  --color-torus-text: var(--torus-text);
+  --color-torus-border: var(--torus-border);
+  --color-torus-border-line: var(--torus-border-line);
+  --color-torus-profile-color: var(--torus-profile-color);
+  --color-torus-accent-color: var(--torus-accent-color);
+  --color-torus-accent-text-color: var(--torus-accent-text-color);
+  --color-torus-text-opacity-15: var(--torus-text-opacity-15);
+  --color-torus-text-opacity-35: var(--torus-text-opacity-30);
+  --color-torus-text-opacity-50: var(--torus-text-opacity-50);
+}
+
+:root {
+  --toastify-color-light: #fff;
+  --toastify-color-dark: #121212;
+  --toastify-color-info: #3498db;
+  --toastify-color-success: #4ac000;
+  --toastify-color-warning: #ff9800;
+  --toastify-color-error: #f14336;
+  --toastify-color-transparent: rgba(255, 255, 255, 0.7);
+
+  --toastify-icon-color-info: var(--toastify-color-info);
+  --toastify-icon-color-success: var(--toastify-color-success);
+  --toastify-icon-color-warning: var(--toastify-color-warning);
+  --toastify-icon-color-error: var(--toastify-color-error);
+
+  --toastify-toast-width: 320px;
+  --toastify-toast-background: #fff;
+  --toastify-toast-min-height: 64px;
+  --toastify-toast-max-height: 800px;
+  /* --toastify-font-family: sans-serif; */
+  --toastify-z-index: 9999;
+
+  --toastify-text-color-light: #757575;
+  --toastify-text-color-dark: #fff;
+
+  /* Used only for colored theme */
+  --toastify-text-color-info: #fff;
+  --toastify-text-color-success: #fff;
+  --toastify-text-color-warning: #fff;
+  --toastify-text-color-error: #fff;
+
+  --toastify-spinner-color: #616161;
+  --toastify-spinner-color-empty-area: #e0e0e0;
+
+  --toastify-color-progress-light: linear-gradient(to right,
+      #4cd964,
+      #5ac8fa,
+      #007aff,
+      #34aadc,
+      #5856d6,
+      #ff2d55);
+
+  --toastify-color-progress-dark: #bb86fc;
+  --toastify-color-progress-info: var(--toastify-color-info);
+  --toastify-color-progress-success: var(--toastify-color-success);
+  --toastify-color-progress-warning: var(--toastify-color-warning);
+  --toastify-color-progress-error: var(--toastify-color-error);
+
+  --toastify-font-family: Roboto;
+}
+
+/* Custom styles for the toast */
+.Toastify__toast-container .custom-toast {
+  font-family: var(--toastify-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.custom-toast-lessthan5 {
+  min-height: var(--toastify-toast-min-height);
+  min-width: var(--toastify-toast-width);
+}
+
+.custom-toast-morethan5 {
+  min-width: calc(var(--toastify-toast-width) + 2rem);
+}
+
+.custom-toast-morethan10 {
+  min-width: calc(var(--toastify-toast-width) + 300px);
+}
+
+.custom-toast-morethan50 {
+  min-width: calc(var(--toastify-toast-width) + 20px);
+}
+
+.custom-toast-morethan100 {
+  min-width: calc(var(--toastify-toast-width) + 100px);
+}
+
+/* Add this in your styles.css or within a <style> tag */
+.custom-toast-morethan200 {
+  min-width: calc(var(--toastify-toast-width) + 350px);
+}
+
+.Toastify__toast-container .Toastify__toast--success {
+  background: var(--toastify-color-success);
+  box-shadow:
+    0 1px 10px 0 rgba(0, 0, 0, 0.1),
+    0 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+.Toastify__toast-container .Toastify__toast--info {
+  background: var(--toastify-color-info);
+  box-shadow:
+    0 1px 10px 0 rgba(0, 0, 0, 0.1),
+    0 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+.Toastify__toast-container .Toastify__toast--error {
+  background: var(--toastify-color-error);
+  box-shadow:
+    0 1px 10px 0 rgba(0, 0, 0, 0.1),
+    0 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+.Toastify__toast-container .Toastify__toast--warning {
+  background: var(--toastify-color-warning);
+  box-shadow:
+    0 1px 10px 0 rgba(0, 0, 0, 0.1),
+    0 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+.Toastify__toast-container .Toastify__toast-icon {
+  display: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--torus-bg);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--torus-bg-card);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  /* IE & Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}

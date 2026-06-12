@@ -1,0 +1,282 @@
+[
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "UF-UFW",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "COPY_SCREEN",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:33:26:280",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:COPY_SCREEN:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "UF-UFW",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is has a node a8c98a3e2f4e495e8d1de4450c7d126f imported from CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:Request_Screen_Daily:AFVK:v1|a8c98a3e2f4e495e8d1de4450c7d126f.1.1.2|f5e442240e47412d8af3ce6beb9f2394 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "UF-UFW",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "copy_req_screen",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:20:30:449",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:copy_req_screen:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "UF-UFW",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is has a node 483e1dce061b49cebe0c9e46b0844e40 exported to CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:copy_req_screen:AFVK:v1|2dbac1c9698744f4a5713dc9e8914ae7.1.1.1 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "UF-UFW",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "handler",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:19:45:596",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:handler:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "UF-UFW",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it has DO Source CK:CT003:FNGK:AF:FNK:DF-DFD:CATK:TF:AFGK:TF1:AFK:code_description:AFVK:v1 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "UF-UFW",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "copy_req_screen",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:16:01:323",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:copy_req_screen:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "UF-UFW",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is linked to dependent PO CK:CT003:FNGK:AF:FNK:PF-PFD:CATK:AG001:AFGK:A001:AFK:Process_Fabric_For_Reimfast_copy_req_screen:AFVK:v1 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "DF-DFD",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "accounts_api_rrr",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:10:29:263",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:DF-DFD:CATK:AG001:AFGK:A001:AFK:accounts_api_rrr:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "DF-DFD",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is linked to dependent UO CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:rrr:AFVK:v1 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "DF-DFD",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "accounts_api_rrr",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:09:51:249",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:DF-DFD:CATK:AG001:AFGK:A001:AFK:accounts_api_rrr:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "DF-DFD",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is linked to dependent UO CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:rrr:AFVK:v1 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "DF-DFD",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "accounts_api_rrr",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:09:42:176",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:DF-DFD:CATK:AG001:AFGK:A001:AFK:accounts_api_rrr:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "DF-DFD",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is linked to dependent UO CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:rrr:AFVK:v1 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "DF-DFD",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "accounts_api_rrr",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:07:22:647",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:DF-DFD:CATK:AG001:AFGK:A001:AFK:accounts_api_rrr:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "DF-DFD",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is linked to dependent UO CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:rrr:AFVK:v1 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "DF-DFD",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "accounts_api_rrr",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:06:05:483",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:DF-DFD:CATK:AG001:AFGK:A001:AFK:accounts_api_rrr:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "DF-DFD",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is linked to dependent UO CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:rrr:AFVK:v1 HTTP error! status: 403 "
+            }
+        }
+    },
+    {
+        "CK": "CT003",
+        "FNGK": "AF",
+        "FNK": "DF-DFD",
+        "CATK": "AG001",
+        "AFGK": "A001",
+        "AFK": "accounts_api_rrr",
+        "AFVK": "v1",
+        "DATE": "2026-03-28",
+        "DateAndTime": "2026-03-28 13:04:57:785",
+        "USER": "samm",
+        "AFSK": {
+            "sessionInfo": {
+                "accessDetails": "CK:CT003:FNGK:AF:FNK:DF-DFD:CATK:AG001:AFGK:A001:AFK:accounts_api_rrr:AFVK:v1",
+                "user": "samm",
+                "client": "CT003"
+            },
+            "errorDetails": {
+                "T_ErrorSource": "TM",
+                "T_ErrorGroup": "Delete workflow",
+                "T_ErrorCategory": "DF-DFD",
+                "T_ErrorType": "Forbidden",
+                "T_ErrorCode": "001",
+                "errorCode": "403",
+                "errorDetail": "Error:  You cannot delete this artifact as it is linked to dependent UO CK:CT003:FNGK:AF:FNK:UF-UFW:CATK:AG001:AFGK:A001:AFK:rrr:AFVK:v1 HTTP error! status: 403 "
+            }
+        }
+    }
+]

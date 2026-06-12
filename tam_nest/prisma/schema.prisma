@@ -1,0 +1,2191 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+provider = "prisma-client-js"
+}
+
+model app_deploy_detail {
+deploy_id  BigInt @id @default(autoincrement())
+client_code  String  @db.VarChar(16)
+ag_code  String  @db.VarChar(16)
+app_code  String  @db.VarChar(16)
+webartifacts  Json? 
+mobileartifacts  Json? 
+apikeys  Json? 
+mobileonboarding  Json? 
+webonboarding  Json? 
+docs  Json? 
+setupappereancekey  String? 
+setupappereancekeytag  String? 
+tenantkey  String? 
+comments  String? 
+deploymentartifactkey  String? 
+app_info  Json? 
+log_type  String?  @db.VarChar(12)
+build_key  String?  @db.VarChar(256)
+ddl_changes  String?  @db.Text
+tenant_code  String?  @db.VarChar(16)
+build_version  String?  @db.VarChar(16)
+deploymentartifactkeyvalue  Json? 
+setupkeyprefix  Json? 
+db_name  String?  @db.VarChar(32)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_app_deploy_dtl")
+
+}
+
+model User {
+  user_id   BigInt     @id @default(autoincrement())
+  loginId   String  @unique @map("loginid")
+  firstName String          @map("firstname")
+  lastName  String          @map("lastname")
+  email     String  @unique
+  password  String
+
+  // One user has one role
+  roleId    BigInt?            @map("roleid")
+  role      Role?   @relation(fields: [roleId], references: [role_id])
+
+  mobile    String? @db.VarChar(16)
+  profile   String?
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_user")
+}
+
+model session {
+  sid             String   @unique
+  accessToken     String   @db.Text @map("accesstoken")
+  refreshToken    String   @db.Text @map("refreshtoken")
+  createdOn       String   @map("createdon")
+  updatedOn       String?  @map("updatedon")
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_session")
+}
+
+model Role {
+  role_id            BigInt    @id @default(autoincrement())
+  role               String @unique
+  
+  release_management Int @default(0)
+  opr_matrix         Int @default(0)
+  system_setup       Int @default(0)
+  process_flow_setup Int @default(0)
+  rule_setup         Int @default(0)
+  user_management    Int @default(0)
+  schedular          Int @default(0)
+  communication      Int @default(0)
+  change_approval    Int @default(0)
+  logs               Int @default(0)
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128) 
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  // One role can be assigned to multiple users
+  users              User[] 
+
+  @@map("tam_role")
+
+}
+
+model opr_org_master {
+opr_om_id  BigInt @id @default(autoincrement())
+org_grp_code  String @default("16")
+org_grp_name  String @default("64")
+org_grp_id  String @default("64")
+org  Json
+tenant_code  String  @db.VarChar(16)
+ag_code  String  @db.VarChar(16)
+app_code  String  @db.VarChar(16)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+
+opr_org_matrix   opr_org_matrix?    
+
+@@map("tam_opr_org_master")
+}
+
+model opr_org_matrix {
+opr_mx_id  BigInt @id @default(autoincrement())
+org_grp_code  String  @db.VarChar(16)
+org_grp_name  String  @db.VarChar(64)
+org_grp_id  String  @db.VarChar(64)
+src_id  String  @db.VarChar(64)
+org  Json 
+tenant_code  String  @db.VarChar(16)
+ag_code  String  @db.VarChar(16)
+app_code  String  @db.VarChar(16)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+opr_om_id BigInt?  @unique
+opr_org_master   opr_org_master? @relation(fields: [opr_om_id], references: [opr_om_id])  
+opr_access_profile   opr_access_profile?
+trs_version              String?   @db.VarChar(16)    
+
+@@map("tam_opr_org_matrix")
+}
+
+model opr_access_profile {
+opr_ap_id  BigInt @id @default(autoincrement())
+access_profile  String  @db.VarChar(64)
+dap  String  @db.VarChar(1)
+org_grp  Json 
+users_cnt  Int 
+role_unique_id  String  @db.VarChar(64)
+tenant_code  String  @db.VarChar(16)
+ag_code  String  @db.VarChar(16)
+app_code  String  @db.VarChar(16)
+assigned_keys Json?
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+opr_mx_id BigInt?  @unique
+opr_org_matrix   opr_org_matrix? @relation(fields: [opr_mx_id], references: [opr_mx_id])  
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_opr_access_profile")
+
+}
+
+model sch_job_template {
+schjt_id  BigInt @id @default(autoincrement())
+name  String @unique @db.VarChar(255)
+description  String? 
+job_type  job_type_sch_job_template
+is_active  Boolean? 
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+sch_scheduled_job   sch_scheduled_job[]
+trs_version              String?   @db.VarChar(16)    
+
+@@map("tam_sch_job_template")
+}
+
+enum job_type_sch_job_template{
+    HTTP
+    GRPC
+    EVENT
+
+}
+
+model sch_scheduled_job {
+schsj_id  BigInt @id @default(autoincrement())
+name  String  @db.VarChar(255)
+scheduler_info  Json 
+timezone  String?  @db.VarChar(50)
+job_data  Json 
+status  status_sch_scheduled_job
+notification_info  Json? 
+job_config  Json 
+retry_config  Json 
+timeout_ms  Int? 
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+schjt_id BigInt? 
+sch_job_template   sch_job_template?  @relation(fields: [schjt_id], references: [schjt_id])  
+sch_job_log sch_job_log[]
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_sch_scheduled_job")
+
+}
+
+enum status_sch_scheduled_job{
+    ACTIVE
+    PAUSED
+    STOPPED
+
+}
+
+model sch_job_log {
+schjl_id  BigInt @id @default(autoincrement())
+schsj_id  BigInt
+status  status_sch_job_log
+error_msg  String? 
+next_run_at  DateTime? 
+last_run_at  DateTime? 
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+sch_scheduled_job sch_scheduled_job @relation(fields: [schsj_id], references: [schsj_id])
+sch_job_thread_log sch_job_thread_log[]
+trs_version              String?   @db.VarChar(16)    
+
+@@map("tam_sch_job_log")
+}
+
+enum status_sch_job_log{
+    ACTIVE
+    PAUSED
+    STOPPED
+
+}
+
+model sch_job_thread_log {
+schjtl_id  BigInt @id @default(autoincrement())
+bullmq_job_id  String  @db.VarChar(255)
+status  status_sch_job_thread_log
+started_at  DateTime? 
+completed_at  DateTime? 
+duration_ms  Int? 
+attempt_number  Int? 
+result  Json? 
+error  Json? 
+worker_id  String?  @db.VarChar(255)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+schjl_id BigInt? 
+sch_job_log   sch_job_log?  @relation(fields: [schjl_id], references: [schjl_id])
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_sch_job_thread_log")
+
+}
+
+enum status_sch_job_thread_log{
+    PENDING
+    RUNNING
+    COMPLETED
+    FAILED
+
+}
+
+model tenant_user {
+  org_tu_id        BigInt      @id @default(autoincrement())
+  user_unique_id   String   @db.VarChar(64)
+  email            String   @db.VarChar(64)
+  password         String
+  first_name       String   @db.VarChar(64)
+  last_name        String   @db.VarChar(64)
+  login_id         String   @db.VarChar(64)
+  profile          String?  @db.VarChar(256)
+  user_code        String?  @db.VarChar(64)
+  status           String?  @db.VarChar(32)
+  tenant_code      String   @db.VarChar(16)
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  // 1. Foreign key column
+  at_id            BigInt?
+
+  // 2. Relation field
+  app_tenant       app_tenant? @relation(fields: [at_id], references: [at_id], onDelete: Cascade)
+
+  app_user         app_user[]
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_tenant_user")
+}
+
+model app_user {
+org_au_id  BigInt @id @default(autoincrement())
+user_unique_id  String  @db.VarChar(64)
+no_of_products_service  String  @db.VarChar(64)
+access_profile  String[] 
+is_app_admin  Boolean? 
+last_active  String? 
+access_expires  String? 
+tenant_code  String  @db.VarChar(16)
+ag_code  String  @db.VarChar(16)
+app_code  String  @db.VarChar(16)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+org_tu_id BigInt? 
+tenant_user tenant_user? @relation(fields: [org_tu_id], references: [org_tu_id], onDelete: Cascade, onUpdate: Cascade) 
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_app_user")
+} 
+
+model system_setup {
+ss_id  BigInt @id @default(autoincrement()) @map("ss_id")
+product            String?   @db.VarChar(32)
+setup_code  String  @db.VarChar(128)
+interface_product  String?  @db.VarChar(32)
+category  String?  @db.VarChar(128)
+sub_category  String?  @db.VarChar(128)
+purpose  String?  @db.VarChar(1028)
+setup_value  Json? 
+parent_setup_code  String?  @db.VarChar(128)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_system_setup")
+}
+
+model communication_template {
+ct_id  BigInt @id @default(autoincrement())
+code  String  @db.VarChar(64)
+type  type_communication_template?
+description String? @db.VarChar(64)
+contact_info  Json? 
+content_info  String? 
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+
+ @@map("tam_communication_template") 
+}
+
+enum type_communication_template{
+    mail
+    sms
+    queue
+
+}
+
+model process {
+p_id  BigInt @id @default(autoincrement())
+category  String  @db.VarChar(64)
+code  String  @db.VarChar(128)
+description  String  @db.VarChar(256)
+type  String  @db.VarChar(64)
+mode  String?  @db.VarChar(64)
+handler_code  String  @db.VarChar(128)
+routing_rule  String?  @db.VarChar(128)
+decision_rule  String?  @db.VarChar(128)
+override_rule  String?  @db.VarChar(128)
+failure_process_code  String?  @db.VarChar(128)
+suspicious_process_code  String?  @db.VarChar(128)
+error_process_code  String?  @db.VarChar(128)
+param  Json? 
+version  String?  @db.VarChar(16)
+need_duplicate_check  String?  @db.VarChar(1)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_process")
+}
+
+model flow {
+f_id  BigInt @id @default(autoincrement())
+type  String  @db.VarChar(64)
+code  String  @db.VarChar(128)
+description  String  @db.VarChar(256)
+version  String?  @db.VarChar(16)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_flow")
+}
+
+model step {
+s_id  BigInt @id @default(autoincrement())
+flow_code  String  @db.VarChar(128)
+code  String  @db.VarChar(128)
+sequence  Float 
+description  String  @db.VarChar(256)
+source_process_code  String?  @db.VarChar(128)
+result  String  @db.VarChar(32)
+destination_process_code  String?  @db.VarChar(128)
+need_process_log  String?  @db.VarChar(1)
+need_exception_log  String?  @db.VarChar(1)
+is_final_step  String?  @db.VarChar(1)
+param  Json? 
+version  String?  @db.VarChar(16)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_step")
+}
+
+model handler {
+h_id  BigInt @id @default(autoincrement()) @map("h_id")
+type  String  @db.VarChar(64)
+code  String  @db.VarChar(128)
+param  Json? 
+queue_name  String?  @db.VarChar(128)
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+  
+@@map("tam_handler")
+}
+
+model interfaceTable {
+i_id  BigInt @id @default(autoincrement())
+type  String  @db.VarChar(64)
+code  String  @db.VarChar(128)
+param  Json? 
+trs_created_date    DateTime     @default(now())  
+trs_created_by    String?   @db.VarChar(64)    
+trs_modified_date    DateTime?     @updatedAt  
+trs_modified_by    String?   @db.VarChar(64)  
+trs_process_id    String?  @db.VarChar(64)
+trs_access_profile    String?  @db.VarChar(32)
+trs_org_grp_code    String?  @db.VarChar(16)
+trs_org_code    String?   @db.VarChar(16)
+trs_role_grp_code    String? @db.VarChar(64)
+trs_role_code    String?  @db.VarChar(64)
+trs_ps_grp_code    String?  @db.VarChar(64)
+trs_ps_code    String?    @db.VarChar(64)
+trs_sub_org_grp_code    String?  @db.VarChar(16)
+trs_sub_org_code    String?   @db.VarChar(16)
+trs_locked_by    String?   @db.VarChar(64)
+trs_locked_time    DateTime?
+trs_tenant_id    String @default("00000")  @db.VarChar(16)
+trs_app_code     String @default("00000")  @db.VarChar(16)
+trs_product_code String @default("00000_00000")  @db.VarChar(16)
+trs_event_process_status String? @db.VarChar(64)
+trs_event_status         String? @db.VarChar(64)
+trs_token_id   String?   @db.VarChar(32)
+trs_prev_process_code    String?   @db.VarChar(128)
+trs_prev_status          String?   @db.VarChar(64)
+trs_prev_process_status  String?   @db.VarChar(32)
+trs_process_code         String?   @db.VarChar(128)
+trs_status               String?   @db.VarChar(64)
+trs_process_status       String?   @db.VarChar(32)
+trs_next_process_code    String?   @db.VarChar(128)
+trs_next_status          String?   @db.VarChar(64)
+trs_next_process_status  String?   @db.VarChar(32)
+trs_version              String?   @db.VarChar(16)
+
+@@map("tam_interface")
+ 
+}
+
+model rule_setup {
+  rule_id      BigInt    @id @default(autoincrement())
+  rule_name    String
+  rule_version String
+  rule_type    String
+  rule_key     String
+  rule_json    Json
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_rule_setup")
+}
+
+model CdcApprovalProcess {
+  approvalId       BigInt    @id @default(autoincrement()) @map("approval_id")
+  parentTable      String    @map("parent_table")
+  parentRecordId   String?   @map("parent_record_id")
+  parentIdColumn   String?   @default("id") @map("parent_id_column")
+  operationType    String    @map("operation_type")
+  recordVersion    Int?      @map("record_version")
+  status           String    @default("CREATED")
+  makerId          String    @map("maker_id")
+  makerTs          DateTime? @default(now()) @map("maker_ts") @db.Timestamptz()
+  makerRemarks     String?   @map("maker_remarks")
+  checkerId        String?   @map("checker_id")
+  checkerTs        DateTime? @map("checker_ts") @db.Timestamptz()
+  checkerRemarks   String?   @map("checker_remarks")
+  applyError       String?   @map("apply_error")
+  trsModifiedDate  DateTime? @map("trs_modified_date") @db.Timestamptz()
+
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  //trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  logs             CdcApprovalProcessLogs[]
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_cdc_approval_process")
+}
+
+model CdcApprovalProcessLogs {
+  logId            BigInt    @id @default(autoincrement()) @map("log_id")
+  approvalId       BigInt    @map("approval_id")
+  entityType       String    @default("PARENT") @map("entity_type")
+  parentLogId      BigInt?   @map("parent_log_id")
+  tableName        String    @map("table_name")
+  tableSchema      String?   @map("table_schema")
+  recordId         String?   @map("record_id")
+  recordIdColumn   String?   @default("id") @map("record_id_column")
+  fkColumn         String?   @map("fk_column")
+  fkValue          String?   @map("fk_value")
+  operationType    String    @map("operation_type")
+  originalData     Json?     @map("original_data")
+  modifiedData     Json?     @map("modified_data")
+  changedFields    String[]  @map("changed_fields")
+  recordVersion    Int?      @map("record_version")
+  updatedAt        DateTime? @default(now()) @map("updated_at") @db.Timestamptz()
+  trsModifiedDate  DateTime? @map("trs_modified_date") @db.Timestamptz()
+
+  approval         CdcApprovalProcess @relation(fields: [approvalId], references: [approvalId], onDelete: Cascade)
+  parentLog        CdcApprovalProcessLogs?  @relation("LogHierarchy", fields: [parentLogId], references: [logId])
+  childLogs        CdcApprovalProcessLogs[] @relation("LogHierarchy")
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  //trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_cdc_approval_process_log")
+}
+
+model app_tenant {
+  at_id       BigInt       @id @default(autoincrement())
+  tenant_id   String    @unique(map: "tam_tenant_tenant_id_key") @db.VarChar(50)    // map to existing constraint name
+  tenant_name String    @unique(map: "tam_tenant_tenant_name_key") @db.VarChar(100) // map to existing constraint name
+  created_at  DateTime? @default(now())
+
+  app_app_tenant      app_app_tenant[]
+  tenant_user         tenant_user[] 
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_tenant")
+}
+
+model app_app_tenant {
+  aat_id      BigInt       @id @default(autoincrement())
+  tenant_code String    @db.VarChar(16)
+  ag_code     String    @db.VarChar(16)
+  app_code    String    @db.VarChar(16)
+  at_id       BigInt
+  created_at  DateTime? @default(now())
+
+  app_tenant app_tenant @relation(fields: [at_id], references: [at_id], onDelete: Cascade, onUpdate: Cascade)
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@unique([tenant_code, ag_code, app_code, at_id], map: "tam_tenant_app_unique")
+  @@map("tam_tenant_app")
+}
+
+model torus_amd_registry {
+  id              BigInt   @id @default(autoincrement())
+  full_key        String   @unique
+  ck_code         String?  @db.VarChar(50)
+  fngk_code       String?  @db.VarChar(20)
+  fnk_code        String?  @db.VarChar(100)
+  catk_code       String?  @db.VarChar(50)
+  afgk_code       String?  @db.VarChar(50)
+  afk_code        String?  @db.VarChar(150)
+  afvk_code       String?  @db.VarChar(20)
+  afsk_code      String?  @db.VarChar(50)
+  data            Json?
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_amd_registry")
+}
+
+model Attachments {
+  attachment_id        BigInt   @id @default(autoincrement())
+  reference_id         String?  @db.VarChar(128)
+  reference_type       String?  @db.VarChar(50)
+  category             String?  @db.VarChar(128)
+  doc_type             String?  @db.VarChar(128)
+  doc_group            String?  @db.VarChar(128)
+  doc_name             String?  @db.VarChar(256)
+  url                  String?
+  doc_additional       Json?
+  doc_content_text     String?
+  doc_content_byte     Bytes?
+  doc_size             BigInt?
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+  
+  @@map("tam_app_attachment") //tam_app_attchement
+}
+
+model CdcTableConfig {
+  id          BigInt      @id @default(autoincrement())
+  // The target table name (unique — one config row per table)
+  label String? @db.VarChar(128)
+  table_name  String   @unique
+  cdc_enabled Boolean  @default(true)
+  
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64) 
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime?
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+  trs_token_id             String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16) 
+
+  @@map("tam_cdc_table_config")
+}
+
+model tam_message_schema_registry {
+  tammsr_id           BigInt  @id @default(autoincrement())
+  short_name          String  @unique @db.VarChar(16)
+  full_name           String  @db.VarChar(128)
+  schema_definition   String
+
+  trs_created_date         DateTime  @default(now())
+  trs_created_by           String?   @db.VarChar(64)
+  trs_modified_date        DateTime? @updatedAt
+  trs_modified_by          String?   @db.VarChar(64)
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime?
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+  trs_token_id             String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+}
+
+model tam_message_schema_choice {
+  tammsc_id                BigInt  @id @default(autoincrement())
+  choice_name              String  @db.VarChar(32)
+  choice_data              Json
+  choice_hash              String?
+
+  trs_created_date         DateTime  @default(now())
+  trs_created_by           String?   @db.VarChar(64)
+  trs_modified_date        DateTime? @updatedAt
+  trs_modified_by          String?   @db.VarChar(64)
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime?
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+  trs_token_id             String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+}
+
+model tam_message_schema {
+  tamms_id                BigInt  @id @default(autoincrement())
+  short_name              String  @unique @db.VarChar(16)
+  schema_type             String
+  full_name               String  @db.VarChar(128)
+  xml_root_tag            String? @db.VarChar(64)
+  iso_version             String? @db.VarChar(16)
+  description             String? @db.VarChar(128)
+  schema_definition       String?
+  input_message           String?
+
+  trs_created_date         DateTime  @default(now())
+  trs_created_by           String?   @db.VarChar(64)
+  trs_modified_date        DateTime? @updatedAt
+  trs_modified_by          String?   @db.VarChar(64)
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime?
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+  trs_token_id             String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  // ONE schema has MANY fields
+  tam_message_schema_field tam_message_schema_field[]
+
+  @@map("tam_message_schema")
+}
+
+// -----------------------------------------------------------
+
+model tam_message_schema_field {
+  tammsf_id       BigInt   @id @default(autoincrement())
+
+  // FK → parent schema (many fields belong to ONE schema)
+  tamms_id           BigInt @map("msg_schema_id")
+  tam_message_schema tam_message_schema @relation(fields: [tamms_id], references: [tamms_id])
+
+  parent_field_id BigInt?
+  sub_schema_id   BigInt?
+  name            String   @db.VarChar(64)
+  xml_tag         String   @db.VarChar(64)
+  data_type_id    BigInt?
+  min_occurs      Int?
+  max_occurs      Int?
+  is_attribute    Boolean
+  attribute_use   String?
+  is_choice       Boolean?
+  choice_group    String?  @db.VarChar(64)
+  sequence_order  Int
+  description     String?  @db.VarChar(128)
+
+  default_value   String?  @db.VarChar(128)
+  choice_ref_id   BigInt?
+
+  trs_created_date         DateTime  @default(now())
+  trs_created_by           String?   @db.VarChar(64)
+  trs_modified_date        DateTime? @updatedAt
+  trs_modified_by          String?   @db.VarChar(64)
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime?
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+  trs_token_id             String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  // ONE field has MANY constraints
+  tam_message_schema_field_constraint tam_message_schema_field_constraint[]
+  tam_msg_sch_field_mapping tam_msg_sch_field_mapping[]
+
+  @@map("tam_msg_sch_field")
+}
+
+// -----------------------------------------------------------
+
+model tam_message_schema_field_constraint {
+  tammsc_id BigInt  @id @default(autoincrement()) @map("tammsfc_id")
+
+  // FK → parent field (many constraints belong to ONE field)
+  field_id                 BigInt  @map("msg_sch_field_id")
+  tam_message_schema_field tam_message_schema_field @relation(fields: [field_id], references: [tammsf_id])
+
+  type  String
+  value String? @db.VarChar(128)
+
+  trs_created_date         DateTime  @default(now())
+  trs_created_by           String?   @db.VarChar(64)
+  trs_modified_date        DateTime? @updatedAt
+  trs_modified_by          String?   @db.VarChar(64)
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime?
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+  trs_token_id             String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_msg_sch_field_constraint")
+}
+
+// Enum for base_type field
+enum BaseType {
+  string
+  number
+  date
+  datetime
+  enum
+}
+
+model tam_msg_sch_datatype {
+  tammsdt_id               BigInt    @id @default(autoincrement())
+  name                     String    @db.VarChar(64) @unique
+  base_type                String
+  pattern                  String?   @db.VarChar(128)
+  min_length               Int?
+  max_length               Int?
+  is_system                Boolean?
+  trs_created_date         DateTime  @default(now()) @db.Timestamp(3)
+  trs_modified_date        DateTime? @db.Timestamp(3)
+  trs_locked_time          DateTime? @db.Timestamp(3)
+  trs_created_by           String?
+  trs_modified_by          String?
+  trs_process_id           String?
+  trs_locked_by            String?
+  trs_access_profile       String?
+  trs_role_grp_code        String?
+  trs_role_code            String?
+  trs_org_grp_code         String?
+  trs_org_code             String?
+  trs_sub_org_grp_code     String?
+  trs_sub_org_code         String?
+
+  trs_ps_grp_code          String?
+  trs_ps_code              String?
+  trs_product_code         String    @default("00000_00000")
+  trs_tenant_id            String    @default("00000")
+  trs_app_code             String    @default("00000")
+  trs_event_process_status String?
+
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  trs_event_status         String?
+  trs_token_id             String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_msg_sch_data_type")
+}
+
+model tam_msg_sch_field_mapping {
+   tammsfm_id BigInt @id @default(autoincrement())
+
+  // FK → tam_message_schema_field
+  msg_sch_field_id BigInt
+
+  tam_message_schema_field tam_message_schema_field @relation(fields: [msg_sch_field_id], references: [tammsf_id])
+
+  // FK → tam_product_data_schema
+  data_schema_id BigInt
+
+  tam_product_data_schema tam_product_data_schema @relation(fields: [data_schema_id], references: [tampds_id])
+
+  direction     String  @db.VarChar(16)
+  schema_code   String  @db.VarChar(32)
+  mapping       String  @db.VarChar(256) 
+
+  trs_created_date         DateTime  @default(now())
+  trs_created_by           String?
+  trs_modified_date        DateTime? @updatedAt
+  trs_modified_by          String?
+  trs_process_id           String?
+  trs_access_profile       String?
+  trs_org_grp_code         String?
+  trs_org_code             String?
+  trs_role_grp_code        String?
+  trs_role_code            String?
+  trs_ps_grp_code          String?
+  trs_ps_code              String?
+  trs_sub_org_grp_code     String?
+  trs_sub_org_code         String?
+  trs_app_code             String    @default("00000")
+  trs_locked_by            String?
+  trs_locked_time          DateTime?
+  trs_event_process_status String?
+  trs_event_status         String?
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_product_code         String    @default("00000_00000")
+  trs_tenant_id            String    @default("00000")
+  trs_token_id             String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_msg_sch_field_mapping")
+}
+
+model tam_product_data_schema {
+  tampds_id              BigInt    @id @default(autoincrement())
+
+  schema_code            String    @db.VarChar(32)
+  schema_name            String    @db.VarChar(64)
+  schema_json            Json
+  schema_condition       String    @db.VarChar(256)
+
+  trs_created_date       DateTime? @default(now()) @db.Timestamp(3)
+  trs_created_by         String    @default("default")
+  trs_modified_date      DateTime? @db.Timestamp(3)
+  trs_modified_by        String    @default("default")
+  trs_process_id         String    @default("default")
+  trs_access_profile     String    @default("default")
+  trs_org_grp_code       String    @default("default")
+  trs_org_code           String    @default("default")
+  trs_role_grp_code      String    @default("default")
+  trs_role_code          String    @default("default")
+  trs_ps_grp_code        String    @default("default")
+  trs_ps_code            String    @default("default")
+  trs_sub_org_grp_code   String    @default("default")
+  trs_sub_org_code       String    @default("default")
+
+  trs_app_code           String    @default("00000")
+  trs_locked_by          String?
+  trs_locked_time        DateTime? @db.Timestamp(3)
+
+  trs_event_process_status String?
+  trs_event_status         String?
+
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  trs_product_code       String    @default("00000_00000")
+  trs_tenant_id          String    @default("00000")
+
+  trs_token_id           String?   @db.VarChar(32)
+
+  tam_msg_sch_field_mapping tam_msg_sch_field_mapping[]
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_product_data_schema")
+}
+
+model tam_app {
+  app_id      BigInt @id @default(autoincrement())
+  app_code    String @db.VarChar(64)
+  app_name    String @db.VarChar(16)
+  tenant_code String @db.VarChar(16)
+  ag_code     String @db.VarChar(16)
+
+  trs_created_date    DateTime     @default(now())  
+  trs_created_by    String?   @db.VarChar(64)    
+  trs_modified_date    DateTime?     @updatedAt  
+  trs_modified_by    String?   @db.VarChar(64)  
+  trs_process_id    String?  @db.VarChar(64)
+  trs_access_profile    String?  @db.VarChar(32)
+  trs_org_grp_code    String?  @db.VarChar(16)
+  trs_org_code    String?   @db.VarChar(16)
+  trs_role_grp_code    String? @db.VarChar(64)
+  trs_role_code    String?  @db.VarChar(64)
+  trs_ps_grp_code    String?  @db.VarChar(64)
+  trs_ps_code    String?    @db.VarChar(64)
+  trs_sub_org_grp_code    String?  @db.VarChar(16)
+  trs_sub_org_code    String?   @db.VarChar(16)
+  trs_locked_by    String?   @db.VarChar(64)
+  trs_locked_time    DateTime?
+  trs_tenant_id    String @default("00000")  @db.VarChar(16)
+  trs_app_code     String @default("00000")  @db.VarChar(16)
+  trs_product_code String @default("00000_00000")  @db.VarChar(16)
+  trs_event_process_status String? @db.VarChar(64)
+  trs_event_status         String? @db.VarChar(64)
+  trs_token_id   String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+}
+
+model tam_state_definition {
+  sd_id                    BigInt    @id @default(autoincrement())
+
+  process_code             String?   @db.VarChar(128)
+  flow_code                String?   @db.VarChar(128)
+  step_code                String?   @db.VarChar(128)
+
+  result                   String?   @db.VarChar(32)
+
+  process_status           String?   @db.VarChar(32)
+  process_status_desc      String?   @db.VarChar(128)
+
+  status                   String?   @db.VarChar(32)
+  status_desc              String?   @db.VarChar(128)
+
+  version_no               String?   @db.VarChar(16)
+  need_tran_update         String?   @db.VarChar(16)
+
+  prev_process_code        String?   @db.VarChar(128)
+
+  trs_created_date         DateTime  @default(now()) @db.Timestamp(3)
+  trs_created_by           String?   @db.VarChar(64)
+
+  trs_modified_date        DateTime? @db.Timestamp(3)
+  trs_modified_by          String?   @db.VarChar(64)
+
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime? @db.Timestamp(3)
+
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  trs_token_id             String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16) 
+}
+
+model tam_prc_tokens_main {
+  prctm_id                 BigInt    @id @default(autoincrement())
+
+  process_name             String?   @db.VarChar(128)
+  version                  String?   @db.VarChar(16)
+
+  prctm_uuid               String?   @db.VarChar(64)
+
+  trs_created_date         DateTime  @default(now()) @db.Timestamp(3)
+  trs_created_by           String?   @db.VarChar(64)
+
+  trs_modified_date        DateTime? @db.Timestamp(3)
+  trs_modified_by          String?   @db.VarChar(64)
+
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime? @db.Timestamp(3)
+
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  trs_token_id             String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+}
+
+model tam_prc_tokens_staging {
+  prcts_id                 BigInt    @id @default(autoincrement())
+
+  process_name             String?   @db.VarChar(128)
+  version                  String?   @db.VarChar(16)
+
+  prctm_uuid               String?   @db.VarChar(64)
+
+  trs_created_date         DateTime  @default(now()) @db.Timestamp(3)
+  trs_created_by           String?   @db.VarChar(64)
+
+  trs_modified_date        DateTime? @db.Timestamp(3)
+  trs_modified_by          String?   @db.VarChar(64)
+
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime? @db.Timestamp(3)
+
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  trs_token_id             String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+}
+
+model tam_message_template_main {
+  mtm_id                   BigInt    @id @default(autoincrement())
+
+  direction                direction_tam_message_template_main
+  process_type             process_type_tam_message_template_main
+
+  type                     String?   @db.VarChar(16)
+  message_code             String?   @db.VarChar(16)
+
+  template_value           String?
+
+  trs_created_date         DateTime  @default(now()) @db.Timestamp(3)
+  trs_created_by           String?   @db.VarChar(64)
+
+  trs_modified_date        DateTime? @db.Timestamp(3)
+  trs_modified_by          String?   @db.VarChar(64)
+
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime? @db.Timestamp(3)
+
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  trs_token_id             String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+}
+
+enum direction_tam_message_template_main {
+  INBOUND
+  OUTBOUND
+}
+
+enum process_type_tam_message_template_main {
+  IP
+  OP
+  IR
+  OR
+}
+
+model tam_message_template_staging {
+  mts_id                   BigInt    @id @default(autoincrement())
+
+  direction                direction_tam_message_template_staging
+  process_type             process_type_tam_message_template_staging
+
+  type                     String?   @db.VarChar(16)
+  message_code             String?   @db.VarChar(16)
+
+  template_value           String?
+
+  trs_created_date         DateTime  @default(now()) @db.Timestamp(3)
+  trs_created_by           String?   @db.VarChar(64)
+
+  trs_modified_date        DateTime? @db.Timestamp(3)
+  trs_modified_by          String?   @db.VarChar(64)
+
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime? @db.Timestamp(3)
+
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+
+  trs_token_id             String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+}
+
+enum direction_tam_message_template_staging {
+  INBOUND
+  OUTBOUND
+}
+
+enum process_type_tam_message_template_staging {
+  IP
+  OP
+  IR
+  OR
+}
+
+model tam_trn_secure_token {
+  tst_id                   BigInt    @id @default(autoincrement()) @db.BigInt
+
+  token_id                 String    @db.VarChar(128)
+  token_data               Json
+  encryption_key_id        String    @db.VarChar(64)
+
+  trs_created_date         DateTime  @default(now())
+  trs_created_by           String?   @db.VarChar(64)
+  trs_modified_date        DateTime? @updatedAt
+  trs_modified_by          String?   @db.VarChar(64)
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime?
+  trs_tenant_id            String    @default("00000") @db.VarChar(16)
+  trs_app_code             String    @default("00000") @db.VarChar(16)
+  trs_product_code         String    @default("00000_00000") @db.VarChar(16)
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+  trs_token_id             String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  @@map("tam_trn_secure_token")
+}
