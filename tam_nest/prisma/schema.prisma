@@ -71,10 +71,10 @@ trs_version              String?   @db.VarChar(16)
 
 model User {
   user_id   BigInt     @id @default(autoincrement())
-  loginId   String  @unique @map("loginid")
+  loginId   String  @map("loginid")
   firstName String          @map("firstname")
   lastName  String          @map("lastname")
-  email     String  @unique
+  email     String
   password  String
 
   // One user has one role
@@ -116,6 +116,8 @@ model User {
   trs_next_process_status  String?   @db.VarChar(32)
   trs_version              String?   @db.VarChar(16)
 
+  @@unique([loginId, trs_tenant_id], map: "tam_user_loginid_key")
+  @@unique([email, trs_tenant_id], map: "tam_user_email_key")
   @@map("tam_user")
 }
 
@@ -163,8 +165,8 @@ model session {
 
 model Role {
   role_id            BigInt    @id @default(autoincrement())
-  role               String @unique
-  
+  role               String
+
   release_management Int @default(0)
   opr_matrix         Int @default(0)
   system_setup       Int @default(0)
@@ -209,8 +211,9 @@ model Role {
   trs_version              String?   @db.VarChar(16)
 
   // One role can be assigned to multiple users
-  users              User[] 
+  users              User[]
 
+  @@unique([role, trs_tenant_id], map: "tam_role_role_key")
   @@map("tam_role")
 
 }

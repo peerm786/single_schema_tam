@@ -1,7 +1,7 @@
 // prisma/tenant-prisma.service.ts
 import { Injectable, OnModuleDestroy, Logger, Scope } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
-import { pushTablesToTenantSchema } from './prismaTableCreation';
+import { tenantExtension } from './tenant.extension';
 
 function buildDatabaseUrl(schema?: string): string {
   const base = process.env.DATABASE_URL;
@@ -39,45 +39,62 @@ function buildDatabaseUrl(schema?: string): string {
   return url.toString();
 }
 
+// A tenant-scoped client is the base client wrapped with the tenant extension.
+// Derive the type from a concrete $extends call so TS infers the full,
+// strongly-typed delegate surface (ReturnType<PrismaClient['$extends']> alone
+// collapses to `unknown`).
+function buildTenantClient(base: PrismaClient, tenantId: string) {
+  return base.$extends(tenantExtension(tenantId));
+}
+type TenantClient = ReturnType<typeof buildTenantClient>;
+
 @Injectable()
 export class TenantPrismaService implements OnModuleDestroy {
-  private readonly logger = new Logger(TenantPrismaService.name);
   private readonly clients = new Map<string, PrismaClient>();
+  // Cache the extended client per tenant so we don't rebuild it on every query.
+  private readonly tenantClients = new Map<string, TenantClient>();
 
-  getClient(tenantSchema: string): PrismaClient {
-    if (this.clients.has(tenantSchema)) {
-      return this.clients.get(tenantSchema)!;
+  getClient(schema: string): PrismaClient {
+    let client = this.clients.get(schema);
+
+    if (!client) {
+      client = new PrismaClient({
+        datasources: {
+          db: {
+            url: buildDatabaseUrl(schema),
+          },
+        },
+      });
+
+      this.clients.set(schema, client);
     }
 
-    const client = new PrismaClient({
-      datasources: {
-        db: { url: buildDatabaseUrl(tenantSchema) }, // same DB, different schema
-      },
-      log: [{ emit: 'event', level: 'error' }],
-    });
+    return client;
+  }
 
-    // Every query will run in the tenant's schema
-    // client.$use(async (params, next) => {
-    //   await client.$executeRawUnsafe(`SET search_path TO "${tenantSchema}"`);
-    //   return next(params);
-    // });
+  /**
+   * Returns a Prisma client that automatically scopes every query to the given
+   * tenant via `trs_tenant_id`. The extended client shares the underlying
+   * connection pool of the base (`tam` schema) client.
+   *
+   * @param tenantId e.g. "ct01_tam"
+   * @param schema   physical schema (defaults to the shared `tam` schema)
+   */
+  forTenant(tenantId: string, schema = 'tam'): TenantClient {
+    const cacheKey = `${schema}::${tenantId}`;
+    let client = this.tenantClients.get(cacheKey);
 
-    pushTablesToTenantSchema(tenantSchema).then(() => {
-      this.logger.log(`✅ script prisma db push Done: ${tenantSchema}`);
-    }).catch((error) => {
-      this.logger.error(`❌ script prisma db push Failed: ${tenantSchema}`);
-    });
+    if (!client) {
+      client = buildTenantClient(this.getClient(schema), tenantId);
+      this.tenantClients.set(cacheKey, client);
+    }
 
-    this.clients.set(tenantSchema, client);
-    this.logger.log(`PrismaClient created for schema: ${tenantSchema}`);
     return client;
   }
 
   async onModuleDestroy() {
-    for (const [schema, client] of this.clients) {
+    for (const client of this.clients.values()) {
       await client.$disconnect();
-      this.logger.log(`Disconnected: ${schema}`);
     }
-    this.clients.clear();
   }
 }

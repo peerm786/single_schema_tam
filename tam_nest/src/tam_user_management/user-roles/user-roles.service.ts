@@ -16,7 +16,9 @@ export class UserRolesService {
   ) { }
 
   getPrismaClient() {
-    return this.tenantPrismaService.getClient(this.tenantContextService.getSchema());
+    // Tenant-scoped client: every query is automatically filtered by
+    // trs_tenant_id (see prisma/tenant.extension.ts).
+    return this.tenantPrismaService.forTenant(this.tenantContextService.getTenantId());
   }
 
 
@@ -68,8 +70,9 @@ export class UserRolesService {
     try {
       const roleData = await this.convertRoleToDBFormat(data);
 
-      // 1️⃣ Check if role already exists
-      const existing = await this.getPrismaClient().role.findUnique({
+      // 1️⃣ Check if role already exists (within this tenant — trs_tenant_id is
+      //    injected automatically by the tenant extension)
+      const existing = await this.getPrismaClient().role.findFirst({
         where: { role: data?.role },
       });
 

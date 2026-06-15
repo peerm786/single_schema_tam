@@ -20,6 +20,15 @@ export class TenantContextService {
   }
 
   getSchema(): string {
-    return `${this.getTenant().toLowerCase()}_tam`;
+    return `tam`;
+  }
+
+  /**
+   * The value stored in the `trs_tenant_id` column for the current tenant,
+   * e.g. "ct01". This is the single source of truth — every service should
+   * derive tenant scoping from here instead of rebuilding the string inline.
+   */
+  getTenantId(): string {
+    return this.getTenant().toLowerCase();
   }
 }

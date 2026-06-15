@@ -29,7 +29,9 @@ export class UsersService {
 
 
   getPrismaClient() {
-    return this.tenantPrismaService.getClient(this.tenantContextService.getSchema());
+    // Tenant-scoped client: every query is automatically filtered by
+    // trs_tenant_id (see prisma/tenant.extension.ts).
+    return this.tenantPrismaService.forTenant(this.tenantContextService.getTenantId());
   }
 
   async getUserList() {
@@ -81,12 +83,15 @@ export class UsersService {
       if (!username || !password) {
         throw new BadRequestException('Check all credentials given correctly');
       }
-
-      const db = this.tenantPrismaService.getClient(this.tenantContextService.getSchema());
+      const tenant = this.tenantContextService.getTenant();
+      const db = this.getPrismaClient();
 
       const user = await db.user.findFirst({
         where: {
-          OR: [{ email: username }, { loginId: username }],
+          OR: [
+            { email: username },
+            { loginId: username },
+          ],
         },
       });
 
@@ -104,7 +109,6 @@ export class UsersService {
       }
 
       const sid = uuidv4(); // Generate a unique session ID
-      const tenant = this.tenantContextService.getTenant();
       const tenantDetails = await this.appAgDetailsService.getTenantProfile(tenant);
       const clientCode = tenant.toLowerCase().startsWith('ct') ? tenant : tenantDetails.clientCode;
 
