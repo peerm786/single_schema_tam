@@ -1306,6 +1306,100 @@ model torus_amd_registry {
   @@map("tam_amd_registry")
 }
 
+model amd_registry {
+  id        BigInt  @id @default(autoincrement())
+  full_key  String  @unique
+
+  ck_code   String? @db.VarChar(50)
+  fngk_code String? @db.VarChar(20)
+  fnk_code  String? @db.VarChar(100)
+  catk_code String? @db.VarChar(50)
+  afgk_code String? @db.VarChar(50)
+  afk_code  String? @db.VarChar(150)
+  afvk_code String? @db.VarChar(20)
+  afsk_code String? @db.VarChar(50)
+  data      Json?
+
+  trs_created_date  DateTime  @default(now()) @db.Timestamp(3)
+  trs_created_by    String?   @db.VarChar(64)
+  trs_modified_date DateTime? @updatedAt @db.Timestamp(3)
+  trs_modified_by   String?   @db.VarChar(64)
+  trs_locked_by     String?   @db.VarChar(64)
+  trs_locked_time   DateTime? @db.Timestamp(3)
+
+  @@map("amd_registry")
+}
+
+model amd_registry_auditlogs {
+  alid      BigInt  @id @default(autoincrement())
+  full_key  String
+
+  ck_code   String? @db.VarChar(50)
+  fngk_code String? @db.VarChar(20)
+  fnk_code  String? @db.VarChar(100)
+  catk_code String? @db.VarChar(50)
+  afgk_code String? @db.VarChar(50)
+  afk_code  String? @db.VarChar(150)
+  afvk_code String? @db.VarChar(20)
+  afsk_code String? @db.VarChar(50)
+  data      Json?
+
+  trs_created_date  DateTime  @default(now()) @db.Timestamp(3)
+  trs_created_by    String?   @db.VarChar(64)
+  trs_modified_date DateTime? @db.Timestamp(3)
+  trs_modified_by   String?   @db.VarChar(64)
+  trs_locked_by     String?   @db.VarChar(64)
+  trs_locked_time   DateTime? @db.Timestamp(3)
+
+  @@index([full_key])
+  @@map("amd_registry_auditlogs")
+}
+
+model node_registry {
+  id        BigInt  @id @default(autoincrement())
+  full_key  String  @unique
+
+  ck_code   String? @db.VarChar(50)
+  fngk_code String? @db.VarChar(20)
+  fnk_code  String? @db.VarChar(100)
+  catk_code String? @db.VarChar(50)
+  afgk_code String? @db.VarChar(50)
+  afk_code  String? @db.VarChar(150)
+  afvk_code String? @db.VarChar(20)
+  afsk_code String? @db.VarChar(50)
+  data      Json?
+
+  trs_created_date  DateTime  @default(now()) @db.Timestamp(3)
+  trs_created_by    String?   @db.VarChar(64)
+  trs_modified_date DateTime? @updatedAt @db.Timestamp(3)
+  trs_modified_by   String?   @db.VarChar(64)
+  trs_locked_by     String?   @db.VarChar(64)
+  trs_locked_time   DateTime? @db.Timestamp(3)
+
+  @@map("node_registry")
+}
+
+model resource_lock_logs {
+  id           BigInt    @id @default(autoincrement())
+  resource_id  String
+  locked_by    String?
+  locked_at    DateTime  @db.Timestamptz
+  released_at  DateTime? @db.Timestamptz
+  release_type String?
+  duration_ms  BigInt?
+
+  @@map("resource_lock_logs")
+}
+
+model resource_locks {
+  resource_id   String    @id
+  locked_by     String?
+  locked_at     DateTime? @default(now()) @db.Timestamptz
+  resource_type String?
+
+  @@map("resource_locks")
+}
+
 model Attachments {
   attachment_id        BigInt   @id @default(autoincrement())
   reference_id         String?  @db.VarChar(128)
@@ -1525,6 +1619,9 @@ model tam_message_schema {
   // ONE schema has MANY fields
   tam_message_schema_field tam_message_schema_field[]
 
+  // ONE schema → MANY junction rows (when this schema is used as a sub-schema)
+  tam_msg_sch_field_sub_schemas tam_msg_sch_field_sub_schema[] @relation("SubSchemaRef")
+
   @@map("tam_message_schema")
 }
 
@@ -1538,7 +1635,7 @@ model tam_message_schema_field {
   tam_message_schema tam_message_schema @relation(fields: [tamms_id], references: [tamms_id])
 
   parent_field_id BigInt?
-  sub_schema_id   BigInt?
+  // sub_schema_id   BigInt?
   name            String   @db.VarChar(64)
   xml_tag         String   @db.VarChar(64)
   data_type_id    BigInt?
@@ -1587,11 +1684,69 @@ model tam_message_schema_field {
   trs_next_process_status  String?   @db.VarChar(32)
   trs_version              String?   @db.VarChar(16)
 
+  // ONE field → MANY sub-schemas (junction)
+  sub_schemas                         tam_msg_sch_field_sub_schema[]
+
   // ONE field has MANY constraints
   tam_message_schema_field_constraint tam_message_schema_field_constraint[]
   tam_msg_sch_field_mapping tam_msg_sch_field_mapping[]
 
   @@map("tam_msg_sch_field")
+}
+
+// -----------------------------------------------------------
+
+model tam_msg_sch_field_sub_schema {
+  id             BigInt  @id @default(autoincrement())
+
+  // FK → field (cascade delete: removing a field removes its sub-schema links)
+  tammsf_id      BigInt
+  field          tam_message_schema_field @relation(fields: [tammsf_id], references: [tammsf_id], onDelete: Cascade)
+
+  // FK → schema (restrict delete: cannot delete a schema still in use as sub-schema)
+  tamms_id       BigInt
+  sub_schema     tam_message_schema       @relation("SubSchemaRef", fields: [tamms_id], references: [tamms_id], onDelete: Restrict)
+
+  sequence_order Int      @default(0)
+  is_required    Boolean  @default(false)
+  description    String?  @db.VarChar(128)
+
+  trs_created_date  DateTime  @default(now())
+  trs_created_by    String?   @db.VarChar(64)
+  trs_modified_date DateTime? @updatedAt
+  trs_modified_by   String?   @db.VarChar(64)
+  trs_tenant_id     String    @default("00000") @db.VarChar(16)
+  trs_app_code      String    @default("00000") @db.VarChar(16)
+  trs_product_code  String    @default("00000_00000") @db.VarChar(16)
+  trs_process_id           String?   @db.VarChar(64)
+  trs_access_profile       String?   @db.VarChar(32)
+  trs_org_grp_code         String?   @db.VarChar(16)
+  trs_org_code             String?   @db.VarChar(16)
+  trs_role_grp_code        String?   @db.VarChar(64)
+  trs_role_code            String?   @db.VarChar(64)
+  trs_ps_grp_code          String?   @db.VarChar(64)
+  trs_ps_code              String?   @db.VarChar(64)
+  trs_sub_org_grp_code     String?   @db.VarChar(16)
+  trs_sub_org_code         String?   @db.VarChar(16)
+  trs_locked_by            String?   @db.VarChar(64)
+  trs_locked_time          DateTime?
+  trs_event_process_status String?   @db.VarChar(64)
+  trs_event_status         String?   @db.VarChar(64)
+  trs_token_id             String?   @db.VarChar(32)
+  trs_prev_process_code    String?   @db.VarChar(128)
+  trs_prev_status          String?   @db.VarChar(64)
+  trs_prev_process_status  String?   @db.VarChar(32)
+  trs_process_code         String?   @db.VarChar(128)
+  trs_status               String?   @db.VarChar(64)
+  trs_process_status       String?   @db.VarChar(32)
+  trs_next_process_code    String?   @db.VarChar(128)
+  trs_next_status          String?   @db.VarChar(64)
+  trs_next_process_status  String?   @db.VarChar(32)
+  trs_version              String?   @db.VarChar(16)
+
+  // Prevent the same schema being linked twice to the same field
+  @@unique([tammsf_id, tamms_id])
+  @@map("tam_msg_sch_field_sub_schema")
 }
 
 // -----------------------------------------------------------
